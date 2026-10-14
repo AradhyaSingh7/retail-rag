@@ -2,6 +2,8 @@ Last done: M0 complete. hello.py works, pushed.
 Broken: nothing.
 Next exact action: M1 session 1, write the first batch of documents.
 
+Last done: synthetic documentation created
+Next: parsing and chunking
 ## Out-of-Scope Corpus Topics (Unanswerable Eval Ground Truth)
 The corpus intentionally excludes information on the following topics to serve as negative test cases for refusal evaluation:
 1. Customer loyalty points / reward tier programs.
