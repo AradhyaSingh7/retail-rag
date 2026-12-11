@@ -220,6 +220,7 @@ __marimo__/
 .streamlit/secrets.toml
 
 .env
-data/
+/data/raw/
+/data/processed/
 .venv/
 *.json

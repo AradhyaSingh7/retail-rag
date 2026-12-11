@@ -13,3 +13,8 @@ The corpus intentionally excludes information on the following topics to serve a
 
 Last done: parsing, chunking and testing
 Next: embedding
+
+Last done: M1 session 3, embeddings for 163 chunks saved to data/processed/embeddings.npy (shape 163x384)
+Broken: nothing
+Next exact action: M1 session 4, build top-k search function in src/retrieval, then answer with Gemini + citations
+Notes: top score in-scope 0.659 vs out-of-scope 0.473 (just two queries, tune the refusal threshold in M2)

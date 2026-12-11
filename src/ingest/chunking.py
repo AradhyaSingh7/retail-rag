@@ -1,8 +1,9 @@
 import json 
 from pathlib import Path
 
-DOCS_DIR=Path("data/docs")
-OUT_FILE= Path("data/processed/chunks.jsonl")
+ROOT=Path(__file__).resolve().parents[2]
+DOCS_DIR= ROOT/"data"/"docs"
+OUT_FILE = ROOT / "data" / "processed" / "chunks.jsonl"
 
 def parse_doc(path):
     text= Path(path).read_text(encoding="utf-8")
