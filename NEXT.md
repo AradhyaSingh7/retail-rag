@@ -18,3 +18,7 @@ Last done: M1 session 3, embeddings for 163 chunks saved to data/processed/embed
 Broken: nothing
 Next exact action: M1 session 4, build top-k search function in src/retrieval, then answer with Gemini + citations
 Notes: top score in-scope 0.659 vs out-of-scope 0.473 (just two queries, tune the refusal threshold in M2)
+
+Last done: M1 complete (vector_search.py, rag_answer.py, 3 passing unit tests)
+Broken: nothing
+Next exact action: M2 session 1, create eval/questions.jsonl (start with 10 questions) and eval/run_eval.py
