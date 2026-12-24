@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
-from src.retrieval.vector_search import VectorRetriever
+from src.retrieval.vector_search import EMB_PATH, MODEL_NAME, VectorRetriever
+from src.retrieval.reranker import CrossEncoderReranker
 
 ROOT=Path(__file__).resolve().parents[1]
 QUESTIONS_PATH=ROOT/"eval"/"questions.jsonl"
@@ -29,9 +30,15 @@ def run_eval(
     run_name: str = "baseline",
     top_k: int = 5,
     min_score: float = 0.45,
+    active_only: bool=False,
+    emb_path: Path = EMB_PATH,
+    model_name: str = MODEL_NAME,
+    use_reranker: bool= False,
+    candidate_k: int=15
 ) -> dict:
     questions = load_questions()
-    retriever = VectorRetriever()
+    retriever = VectorRetriever(emb_path=emb_path, model_name=model_name)
+    reranker= CrossEncoderReranker() if use_reranker else None
     recalls, rrs = [], []
     false_refusals = 0
     correct_refusals = 0
@@ -39,9 +46,13 @@ def run_eval(
     unanswerable_count = 0
     details = []
     for q in questions:
-        hits = retriever.search(q["question"], top_k=top_k)
+        fetch_k= candidate_k if reranker else top_k
+        hits = retriever.search(q["question"], top_k=fetch_k, active_only=active_only)
+        if reranker:
+            hits= reranker.rerank(q["question"], hits, top_k= top_k)
         retrieved_ids = [h["doc_id"] for h in hits]
-        top_score = hits[0]["score"] if hits else 0.0
+        score_key= "rerank_score" if reranker else "score"
+        top_score = hits[0][score_key] if hits else 0.0
         refused = top_score < min_score
         entry = {
             "id": q["id"],
@@ -76,6 +87,7 @@ def run_eval(
         "correct_refusal_rate": round(correct_refusals / unanswerable_count, 3),
         "false_refusal_rate": round(false_refusals / answerable_count, 3),
         "details": details,
+        "active_only": active_only,
     }
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     out_path = RESULTS_DIR / f"{run_name}.json"
@@ -101,5 +113,14 @@ def run_eval(
             )
     return summary
 if __name__ == "__main__":
-    run_eval()
+    run_eval(
+        run_name="exp3_bge_rerank",
+        min_score=0.0,
+        active_only=True,
+        emb_path=ROOT / "data" / "processed" / "embeddings_bge.npy",
+        model_name="BAAI/bge-small-en-v1.5",
+        use_reranker=True,
+        candidate_k=15,
+    )
+    
 

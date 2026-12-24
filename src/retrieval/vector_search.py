@@ -30,20 +30,23 @@ class VectorRetriever:
 
         self.model = SentenceTransformer(model_name)
 
-    def search(self, query: str, top_k: int=5) -> list[dict]:
+    def search(self, query: str, top_k: int=5, active_only: bool= False) -> list[dict]:
         if not query.strip():
             return[]
-
-        top_k=min(top_k, len(self.chunks))
 
         q_vec= self.model.encode([query], normalize_embeddings=True)[0]
         scores= self.embeddings@q_vec
 
-        best_indices = np.argsort(scores)[::-1][:top_k]
+        ranked_indices = np.argsort(scores)[::-1]
 
         results=[]
-        for idx in best_indices:
-            results.append({**self.chunks[idx], "score": float(scores[idx])})
+        for idx in ranked_indices:
+            chunk=self.chunks[idx]
+            if active_only and chunk.get("superseded_by"):
+                continue
+            results.append({**chunk, "score": float(scores[idx])})
+            if len(results)>= top_k:
+                break
         return results
 
 if __name__ == "__main__":

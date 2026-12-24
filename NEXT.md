@@ -22,3 +22,7 @@ Notes: top score in-scope 0.659 vs out-of-scope 0.473 (just two queries, tune th
 Last done: M1 complete (vector_search.py, rag_answer.py, 3 passing unit tests)
 Broken: nothing
 Next exact action: M2 session 1, create eval/questions.jsonl (start with 10 questions) and eval/run_eval.py
+
+Last done: M2 complete (50-question frozen eval set + 3 logged experiments: active_only, BGE-small, cross-encoder reranker)
+Broken: nothing
+Next exact action: M3 session 1, load Olist CSV dataset into BigQuery

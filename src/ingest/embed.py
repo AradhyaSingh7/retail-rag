@@ -30,12 +30,12 @@ def load_chunks():
     return chunks
 
 
-def main():
+def main(model_name: str=MODEL_NAME, out_path: Path= EMB_PATH):
     chunks = load_chunks()
     texts = [c["text"] for c in chunks]
-    print(f"Loaded {len(texts)} chunks")
+    print(f"Loaded {len(texts)} chunks. Encoding with {model_name}...")
 
-    model = SentenceTransformer(MODEL_NAME)
+    model = SentenceTransformer(model_name)
     embeddings = model.encode(
         texts,
         batch_size=32,
@@ -43,9 +43,9 @@ def main():
         show_progress_bar=True,
     )
     print("Embeddings shape:", embeddings.shape)  # expect (163, 384)
-    EMB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    np.save(EMB_PATH, embeddings)
-    print("Saved to", EMB_PATH)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    np.save(out_path, embeddings)
+    print("Saved to", out_path)
 
     # Sanity check: nearest chunks for one in-scope and one out-of-scope question
     def top3(query):
