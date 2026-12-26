@@ -26,3 +26,7 @@ Next exact action: M2 session 1, create eval/questions.jsonl (start with 10 ques
 Last done: M2 complete (50-question frozen eval set + 3 logged experiments: active_only, BGE-small, cross-encoder reranker)
 Broken: nothing
 Next exact action: M3 session 1, load Olist CSV dataset into BigQuery
+
+Last done: M3 complete (Olist data loaded to BigQuery, parameterized SQL queries, working docs/sql/mixed router)
+Broken: nothing
+Next exact action: M4 session 1, build FastAPI backend (src/api/app.py) and minimal Streamlit UI
