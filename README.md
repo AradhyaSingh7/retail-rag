@@ -7,7 +7,6 @@ A hybrid retail analytics assistant that answers natural-language business quest
 - **Mixed questions** → routed across both engines and synthesized into one grounded answer.
 - **Out-of-scope questions** → explicitly refused when evidence falls below the relevance threshold.
 
-![CI](https://github.com/AradhyaSingh7/retail-rag/actions/workflows/ci.yml/badge.svg)
 
 ## Architecture
 
