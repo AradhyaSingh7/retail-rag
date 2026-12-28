@@ -224,3 +224,4 @@ __marimo__/
 /data/processed/
 .venv/
 *.json
+logs/
